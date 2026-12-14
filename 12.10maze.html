@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>烘焙補習班｜資深西點麵包師傅親授</title>
+  <style>
+    /* 基礎變數與重設 */
+    :root {
+      --primary: #a65e2e;      /* 職人烘焙暖棕 */
+      --primary-dark: #7a411b;
+      --bg-cream: #fcf8f3;     /* 溫潤米白底色 */
+      --bg-accent: #f4ebe1;    /* 淺麥色區塊底 */
+      --text-dark: #33261d;
+      --text-muted: #665548;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+       line-height: 1.7;
+    }
+
+    /* 導覽列 */
+    header {
+      background-color: var(--white);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: 2px;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* 主視覺 Banner */
+    .hero {
+      background: linear-gradient(rgba(45, 32, 22, 0.68), rgba(45, 32, 22, 0.68)),
+                  url('https://unsplash.com') center/cover;
+      color: var(--white);
+      text-align: center;
+      padding: 6.5rem 1.5rem;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background-color: var(--primary);
+      color: var(--white);
+      padding: 0.35rem 1rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      letter-spacing: 3px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 650px;
+      margin: 0 auto 2rem;
+      color: #f3eae2;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--primary);
+      color: var(--white);
+      padding: 0.85rem 2.2rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-dark);
+    }
+
+    /* 區塊共用樣式 */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem;
+    }
+
+     .section-title {
+      text-align: center;
+      font-size: 2rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 3rem;
+      font-size: 1.05rem;
+    }
+
+    /* 師資與教學優勢網格 */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .feature-card {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 2.2rem 1.8rem;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+      border-top: 4px solid var(--primary);
+      transition: transform 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .feature-icon {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.8rem;
+    }
+
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* 師資團隊重點橫幅 */
+    .instructor-banner {
+      background-color: var(--bg-accent);
+      border-radius: 16px;
+      padding: 3rem 2.5rem;
+      margin-top: 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      border-left: 6px solid var(--primary);
+     }
+
+    .instructor-banner h3 {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+    }
+
+    .instructor-banner p {
+      color: var(--text-dark);
+      font-size: 1.05rem;
+    }
+
+    .tag-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 0.5rem;
+    }
+
+    .tag {
+      background: var(--white);
+      color: var(--primary-dark);
+      padding: 0.4rem 1rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    /* 教室位置與地圖區塊 */
+    .location-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 2rem;
+      background: var(--white);
+      padding: 2.2rem;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      align-items: center;
+    }
+
+    .location-details h3 {
+      color: var(--primary-dark);
+      font-size: 1.45rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .info-list {
+      list-style: none;
+      margin-bottom: 1.8rem;
+    }
+
+    .info-list li {
+      margin-bottom: 0.9rem;
+      color: var(--text-dark);
+      font-size: 1.02rem;
+    }
+
+    .info-list strong {
+      color: var(--primary);
+      display: inline-block;
+      width: 90px;
+    }
+     .map-container {
+      width: 100%;
+      height: 360px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid #efe3d5;
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* 頁尾 */
+    footer {
+      background-color: var(--text-dark);
+      color: #e6d7c8;
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    /* 手機版響應式設計 */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.1rem;
+      }
+      .location-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .map-container {
+        height: 280px;
+      }
+     }
+  </style>
+</head>
+<body>
+
+  <!-- 導覽列 -->
+  <header>
+    <nav>
+      <a href="#" class="logo">烘焙補習班</a>
+      <ul class="nav-links">
+        <li><a href="#faculty">師資優勢</a></li>
+        <li><a href="#location">教室位置</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 主視覺 -->
+  <div class="hero">
+    <span class="hero-badge">專業烘焙技藝傳承</span>
+    <h1>烘焙補習班</h1>
+    <p>匯聚業界資深西點麵包師傅親自授課，手把手拆解核心配方與實戰技法，從零基礎到專業證照與開店實務。</p>
+    <a href="#faculty" class="btn">了解優良師資</a>
+  </div>
+
+  <!-- 師資優良與教學特色區 -->
+  <section id="faculty">
+    <h2 class="section-title">師資優良・名師親授</h2>
+    <p class="section-subtitle">拒絕紙上談兵，由擁有數十年業界實戰資歷的西點與麵包師傅傾囊相授</p>
+    
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">👨‍🍳</div>
+        <h3>資深西點麵包師傅傳授</h3>
+        <p>禮聘具備多年五星級飯店、知名烘焙坊主廚經歷的資深師傅親自教學，將業界不外傳的發酵控制與打發眉角無私傳承。</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>小班制手把手指導</h3>
+        <p>堅持精緻小班教學，師傅能隨時觀察每位學員的操作手勢、麵團狀態與爐溫掌控，確保每一個步驟都紮實到位。</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📜</div>
+        <h3>證照輔導與實務並重</h3>
+        <p>針對烘焙食品丙級、乙級技術士檢定與創業實務規劃系統化課程，從原料特性解析到失敗原因排除，建立完整烘焙邏輯。</p>
+      </div>
+    </div>
+
+    <div class="instructor-banner">
+      <h3>為什麼選擇本班的師資團隊？</h3>
+      <p>好的師傅能幫您少走數年摸索的冤枉路。我們的師資群不僅技術深厚，更擅長用淺顯易懂的方式教學，無論您是烘焙新手、轉職進修或準備考照，都能在課堂上獲得最直接的專業指導。</p>
+      <div class="tag-group">
+        <span class="tag">✓ 資深西點主廚親授</span>
+        <span class="tag">✓ 多年麵包廠務與門市經驗</span>
+        <span class="tag">✓ 國家級烘焙檢定輔導師資</span>
+         <span class="tag">✓ 配方原理深度解析</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 補習班地址與互動地圖 -->
+  <section id="location">
+    <h2 class="section-title">補習班位置與交通資訊</h2>
+    <p class="section-subtitle">位於台中市西屯區工業區一路，歡迎預約參觀教學環境</p>
+
+    <div class="location-wrapper">
+      <div class="location-details">
+        <h3>烘焙補習班（台中教室）</h3>
+        <ul class="info-list">
+          <li><strong>教室地址：</strong>407 臺中市西屯區工業區一路100號</li>
+          <li><strong>服務時間：</strong>週一至週六 09:00 – 21:00</li>
+          <li><strong>招生專線：</strong>(04) 2359-XXXX</li>
+          <li><strong>課程諮詢：</strong>歡迎來電或親臨現場洽詢最新開課梯次</li>
+        </ul>
+        <button class="btn" onclick="openGoogleMaps()">開啟 Google 地圖導航</button>
+      </div>
+
+      <!-- 嵌入台中市工業區一路100號的互動式 Google 地圖 -->
+      <div class="map-container">
+        <iframe 
+          title="烘焙補習班地圖位置"
+           
+          allowfullscreen="" 
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- 頁尾 -->
+  <footer>
+    <p>&copy; 2026 烘焙補習班. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    function openGoogleMaps() {
+      const destination = encodeURIComponent("台中市西屯區工業區一路100號");
+      window.open(`https://google.com{destination}`, "_blank");
+    }
+  </script>
+
+</body>
+</html>
